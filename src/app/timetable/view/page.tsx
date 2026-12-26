@@ -140,11 +140,6 @@ function TimetableViewContent() {
     router.replace(`/timetable/view?route_id=${routeId}&stop_name=${encodeURIComponent(paramStopName)}`);
   };
 
-  // 右端の時刻インデックスから該当の「〇時」ブロックへスクロールする
-  const handleHourIndexClick = (hour: number) => {
-    document.getElementById(`hour-block-${hour}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   if (loading) {
     return (
       <div className="flex min-h-full items-center justify-center bg-[#f9f9f9]">
@@ -244,45 +239,27 @@ function TimetableViewContent() {
         {scheduleByHour.length === 0 ? (
           <p className="mt-10 text-center text-xs font-bold text-black/40">発車時刻データがありません</p>
         ) : (
-          <>
-            {scheduleByHour.map((group) => (
-              <div key={group.hour} id={`hour-block-${group.hour}`}>
-                <div className="flex items-center bg-[#eee] px-4 py-1">
-                  <p className="text-xs font-bold leading-4 text-black">{group.hour}時</p>
-                </div>
-                <div className="flex flex-col bg-white py-2">
-                  {chunkMinutes(group.minutes).map((row, rowIdx) => (
-                    <div key={rowIdx} className="grid grid-cols-5 px-6 py-2">
-                      {row.map((minute, minuteIdx) => (
-                        <span
-                          key={minuteIdx}
-                          className="text-center text-[20px] font-medium leading-6 text-black"
-                        >
-                          {minute}
-                        </span>
-                      ))}
-                    </div>
-                  ))}
-                </div>
+          scheduleByHour.map((group) => (
+            <div key={group.hour}>
+              <div className="flex items-center bg-[#eee] px-4 py-1">
+                <p className="text-xs font-bold leading-4 text-black">{group.hour}時</p>
               </div>
-            ))}
-
-            {/* 右端の時刻インデックス */}
-            {scheduleByHour.length > 1 && (
-              <div className="fixed inset-x-0 bottom-32 z-10 mx-auto flex max-w-[600px] flex-col items-end pr-1">
-                {scheduleByHour.map((group) => (
-                  <button
-                    key={group.hour}
-                    type="button"
-                    onClick={() => handleHourIndexClick(group.hour)}
-                    className="px-1 text-[10px] font-bold leading-4 text-[#010101] active:opacity-60"
-                  >
-                    {group.hour}
-                  </button>
+              <div className="flex flex-col bg-white py-2">
+                {chunkMinutes(group.minutes).map((row, rowIdx) => (
+                  <div key={rowIdx} className="grid grid-cols-5 px-6 py-2">
+                    {row.map((minute, minuteIdx) => (
+                      <span
+                        key={minuteIdx}
+                        className="text-center text-[20px] font-medium leading-6 text-black"
+                      >
+                        {minute}
+                      </span>
+                    ))}
+                  </div>
                 ))}
               </div>
-            )}
-          </>
+            </div>
+          ))
         )}
       </div>
 
